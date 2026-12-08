@@ -19,8 +19,8 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    quickshell = {
-      url = "github:quickshell-mirror/quickshell";
+    laishell = {
+      url = "github:JeroenoBoy/laishell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

@@ -1,9 +1,6 @@
 
-local emoji = "wofi-emoji --show drun"
 local fileManager = "nautilus ~"
 local mainMod = "SUPER"
-local menu = "pkill rofi; rofi -show drun -show-icons -terminal kitty"
-local menu_window = "pkill rofi; rofi -show window -show-icons -config \"~/.config/rofi/themes/windows.rasi\""
 local terminal = "kitty"
 
 hl.curve("myBezier", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
@@ -46,15 +43,16 @@ hl.animation({
 })
 
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag())
-hl.bind(mainMod .. " + CONTROL + SUPER_L", hl.dsp.global("quickshell:toggle_start_menu"))
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(menu .. "-window"))
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("sh ~/.sh/switch_wallpaper.sh"))
-hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(emoji))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("laishell apps"))
+hl.bind(mainMod .. " + semicolon", hl.dsp.exec_cmd("laishell command"))
+hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("laishell leader"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("laishell open windows"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("laishell open wallpaper"))
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("laishell open emoji"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("wlogout -b 5 -T 380 -B 380 -R 64 -L 64"))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("laishell open power"))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("sh ~/.sh/hyprreload.sh"))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exit())
@@ -154,16 +152,6 @@ hl.gesture({
     fingers = 3,
     direction = "horizontal",
     action = "workspace",
-})
-
-hl.layer_rule({
-    match = { namespace = "logout_dialog" },
-    blur = true,
-})
-
-hl.layer_rule({
-    match = { namespace = "rofi" },
-    blur = true,
 })
 
 hl.monitor({
@@ -327,10 +315,8 @@ hl.config({
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd DISPLAY HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE && systemctl --user start hyprpolkitagent.service")
-    hl.exec_cmd("eww open topbar; nm-applet & blueman-applet")
+    hl.exec_cmd("nm-applet & blueman-applet")
     hl.exec_cmd("swaync")
     hl.exec_cmd("keepassxc")
-    hl.exec_cmd("sh ~/.sh/wallpaper.sh --listen")
-    hl.exec_cmd("quickshell")
 end)
 

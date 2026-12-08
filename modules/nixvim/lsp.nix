@@ -29,7 +29,6 @@ in
         # Config
         jsonls.enable = true;
         yamlls.enable = true;
-        ltex.enable = true;
         sqls.enable = true;
         eslint.enable = true;
         qmlls = {

@@ -9,13 +9,11 @@
     mpvpaper
     hyprpaper # Switch between the 2
     font-manager
-    wofi-emoji
     hypridle
     jq
     hyprshot
     playerctl
     alsa-utils
-    rofi
 
     calc
 

@@ -10,21 +10,21 @@ let
   ];
 
   idea = pkgs.jetbrains.idea.overrideAttrs (attrs: {
+    # pname is "intellij-idea" (was "idea"); the launcher lives at $out/bin/<pname>
+    # and the bundled files at $out/<pname>/, so derive both from it.
     postInstall = ''
-      # Wrap rider with extra tools and libraries
-      mv $out/bin/idea $out/bin/.idea-toolless
-      makeWrapper $out/bin/.idea-toolless $out/bin/idea \
-        --argv0 rider \
+      # Wrap idea with extra tools and libraries
+      mv $out/bin/${attrs.pname} $out/bin/.${attrs.pname}-toolless
+      makeWrapper $out/bin/.${attrs.pname}-toolless $out/bin/${attrs.pname} \
+        --argv0 ${attrs.pname} \
         --prefix PATH : "${lib.makeBinPath extra-path}" \
         --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath extra-lib}"
 
-      # Making Unity Rider plugin work!
-      # The plugin expects the binary to be at /rider/bin/idea,
-      # with bundled files at /idea/
-      # It does this by going up two directories from the binary path
-      # Our rider binary is at $out/bin/idea, so we need to link $out/idea/ to $out/
+      # Making Unity plugin work!
+      # The plugin expects the bundled files two directories up from the binary.
+      # Our binary is at $out/bin/${attrs.pname}, so link $out/${attrs.pname}/ into $out/
       shopt -s extglob
-      ln -s $out/idea/!(bin) $out/
+      ln -s $out/${attrs.pname}/!(bin) $out/
       shopt -u extglob
     ''
     + attrs.postInstall or "";

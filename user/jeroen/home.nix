@@ -35,14 +35,6 @@ in
       source = ./assets/wallpapers;
       recursive = true;
     };
-    ".config/rofi" = {
-      source = ./conf/rofi;
-      recursive = true;
-    };
-    ".config/wlogout/icons" = {
-      source = ./assets/icons;
-      recursive = true;
-    };
   };
 
   home.sessionVariables = {
