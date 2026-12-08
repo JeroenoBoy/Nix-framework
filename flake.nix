@@ -2,15 +2,16 @@
   description = "LaiOS: My nix config";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:NixOs/nixos-hardware/master";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rose-pine-hyprcursor.url = "github:ndom91/rose-pine-hyprcursor";
@@ -32,11 +33,12 @@
       nix-flatpak,
       nixvim,
       home-manager,
+      nixpkgs-unstable,
       ...
     }@inputs:
     let
       system = "x86_64-linux";
-      version = "26.05";
+      version = "26.11";
     in
     {
       nixosConfigurations = {
@@ -63,6 +65,14 @@
                 inherit system;
                 inherit inputs;
                 inherit version;
+                pkgs-unstable = import nixpkgs-unstable {
+                  inherit system;
+                  config.allowUnfree = true;
+                  config.permittedInsecurePackages = [
+                    "electron-42.11.18"
+                    "electron-40.10.5"
+                  ];
+                };
               };
             }
             ./nixConfig.nix

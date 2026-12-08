@@ -90,9 +90,13 @@
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = [
     "electron-31.7.7"
+    "electron-40.10.5"
+    "electron-41.10.7"
+    "electron-42.11.18"
     "dotnet-sdk-6.0.428"
     "dotnet-runtime-6.0.36"
     "qtwebengine-5.15.19"
+    "rider-2026.2.4"
   ];
 
   programs.hyprland.enable = true;
@@ -141,7 +145,6 @@
   virtualisation.virtualbox = {
     host.enable = true;
     host.addNetworkInterface = false;
-    guest.enable = true;
   };
 
   virtualisation.kvmgt.enable = true;

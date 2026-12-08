@@ -8,7 +8,7 @@
     autosuggestions.enable = true;
     syntaxHighlighting.enable = true;
 
-    shellInit = ''fastfetch'';
+    shellInit = '''';
 
     ohMyZsh = {
       enable = true;

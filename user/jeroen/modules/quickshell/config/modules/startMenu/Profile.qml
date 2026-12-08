@@ -46,8 +46,6 @@ Item {
             }
         }
 
-        Item {} // For spacing
-
         ColumnLayout {
             Txt {
                 font: Theme.txt.lg
@@ -65,18 +63,38 @@ Item {
             Layout.fillWidth: true
         }
 
-        IconBtn {
-            style: Theme.button.blue
-            text: ""
+        Grid {
+            columns: 2
+            rowSpacing: 8 * Theme.scale
+            columnSpacing: 8 * Theme.scale
 
-            onPressed: {
-                CommandService.lock();
+            IconBtn {
+                style: Theme.button.blue
+                text: ""
+
+                onPressed: {
+                    CommandService.lock();
+                }
             }
-        }
 
-        IconBtn {
-            style: Theme.button.danger
-            text: ""
+            IconBtn {
+                style: Theme.button.green
+                text: ""
+
+                onPressed: {
+                    CommandService.sleep();
+                }
+            }
+
+            IconBtn {
+                style: Theme.button.danger
+                text: ""
+            }
+
+            IconBtn {
+                style: Theme.button.danger
+                text: ""
+            }
         }
     }
 }

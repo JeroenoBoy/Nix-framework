@@ -1,9 +1,13 @@
-{pkgs, ...}:
+{ pkgs, ... }:
 
 let
   enableHtmlWithTempl = {
     enable = true;
-    filetypes = ["html" "templ" "handlebars"];
+    filetypes = [
+      "html"
+      "templ"
+      "handlebars"
+    ];
   };
 in
 {
@@ -27,9 +31,13 @@ in
         yamlls.enable = true;
         ltex.enable = true;
         sqls.enable = true;
+        eslint.enable = true;
         qmlls = {
           enable = true;
-          cmd = [ "qmlls" "-E" ];
+          cmd = [
+            "qmlls"
+            "-E"
+          ];
         };
 
         # Web
@@ -42,11 +50,18 @@ in
         templ = {
           enable = true;
           autostart = true;
-          filetypes = ["templ"];
+          filetypes = [ "templ" ];
         };
         tailwindcss = {
           enable = true;
-          filetypes = ["html" "css" "templ" "javascript" "typescript" "react"];
+          filetypes = [
+            "html"
+            "css"
+            "templ"
+            "javascript"
+            "typescript"
+            "react"
+          ];
         };
 
         # Backend
@@ -62,7 +77,7 @@ in
         };
         csharp_ls.enable = true;
       };
-      
+
       keymaps = {
         lspBuf = {
           gd = {
@@ -115,6 +130,16 @@ in
             action = "goto_prev";
             desc = "Previous Diagnostic";
           };
+        };
+      };
+    };
+
+    none-ls = {
+      enable = true;
+      sources.formatting = {
+        prettierd = {
+          enable = true;
+          disableTsServerFormatter = true;
         };
       };
     };

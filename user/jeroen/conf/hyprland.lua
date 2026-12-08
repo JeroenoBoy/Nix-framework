@@ -106,7 +106,24 @@ hl.bind(mainMod .. " + SHIFT + 9", hl.dsp.window.move({ workspace = 9 }))
 hl.bind(mainMod .. " + SHIFT + 0", hl.dsp.window.move({ workspace = 10 }))
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
-hl.bind("mouse:274", hl.dsp.exec_cmd(""))
+
+local presCli = "/home/jeroen/Documents/be-presentation/bridge/pres"
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.submap("presentation"))
+hl.define_submap("presentation", mainMod .. " + SHIFT + P", function()
+    hl.bind("ALT + right", hl.dsp.exec_cmd(presCli .. " nav next"))
+    hl.bind("ALT + left", hl.dsp.exec_cmd(presCli .. " nav prev"))
+    hl.bind("Page_Down", hl.dsp.exec_cmd(presCli .. " nav next"))
+    hl.bind("Page_Up", hl.dsp.exec_cmd(presCli .. " nav prev"))
+    hl.bind("ESCAPE", hl.dsp.submap("reset"))
+end)
+
+hl.window_rule({
+    name = "presentation-slots",
+    match = { tag = "pres:.*" },
+    float = true,
+    opacity = "1.0 override",
+    no_initial_focus = true,
+})
 
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set +5%"), { locked = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { locked = true })
@@ -153,7 +170,7 @@ hl.monitor({
     output = "eDP-1",
     mode = "2880x1920@60",
     position = "auto",
-    scale = "1.875",
+    scale = "1.67",
 })
 
 hl.monitor({
@@ -174,7 +191,7 @@ hl.monitor({
     output = "",
     mode = "3840x2160",
     position = "auto",
-    scale = "2",
+    scale = "1.5",
 })
 
 hl.window_rule({
@@ -205,6 +222,24 @@ hl.window_rule({
     border_color = "rgba(aa4455ee)",
 })
 
+hl.window_rule({
+    match = {
+        class = "jetbrains-toolbox",
+        float = 1,
+    },
+    no_initial_focus = true,
+})
+
+hl.window_rule({
+    match = {
+        class = "(jetbrains-)(.*)",
+        float = 0
+    },
+    no_initial_focus = true,
+    float = true
+})
+
+
 hl.config({
     animations = {
         enabled = true,
@@ -227,6 +262,9 @@ hl.config({
     },
     master = {
         mfact = 0.75,
+    },
+    dwindle = {
+        preserve_split = true,
     },
     general = {
         allow_tearing = false,
@@ -288,7 +326,7 @@ hl.config({
 })
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("/nix/store/ai8mmqghspvnhv2jz12pfg6b6dqmg3b3-dbus-1.16.2/bin/dbus-update-activation-environment --systemd DISPLAY HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE && systemctl --user stop hyprland-session.target && systemctl --user start hyprland-session.target")
+    hl.exec_cmd("dbus-update-activation-environment --systemd DISPLAY HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE && systemctl --user start hyprpolkitagent.service")
     hl.exec_cmd("eww open topbar; nm-applet & blueman-applet")
     hl.exec_cmd("swaync")
     hl.exec_cmd("keepassxc")

@@ -17,6 +17,9 @@ Scope {
 
     property bool startMenuOpen: false
     property bool mouseOverRight: false
+    property bool manuallyHidden: false
+    readonly property var hyprMonitor: Hyprland.monitorFor(root.screen)
+    readonly property bool onPresentationWorkspace: hyprMonitor?.activeWorkspace?.name === "presentation"
 
     SystemClock {
         id: clock
@@ -30,9 +33,17 @@ Scope {
         }
     }
 
+    GlobalShortcut {
+        name: "toggle_bar"
+        onPressed: {
+            manuallyHidden = !manuallyHidden;
+        }
+    }
+
     PanelWindow {
         id: panelRoot
         screen: root.screen
+        visible: !manuallyHidden && !onPresentationWorkspace
 
         color: "transparent"
 

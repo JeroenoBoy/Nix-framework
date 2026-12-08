@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  pkgs-unstable,
+  inputs,
+  ...
+}:
 {
   home.packages = with pkgs; [
     mpvpaper
@@ -21,18 +26,15 @@
     r2modman
 
     gh
-    keepassxc
     thunderbird
     obs-studio
-    libreoffice
     nicotine-plus
     libnotify
     krita
-    arduino-ide
     unityhub
     aseprite
     godot
-    godot-mono
+    pkgs-unstable.godot-mono
     obsidian
     postman
 
@@ -55,6 +57,7 @@
     gnome-boxes
     gnome-text-editor
     gnome-clocks
+    gnome-sound-recorder
     darktable
     seahorse
     eog
@@ -63,9 +66,19 @@
     gnome-calculator
     gnomeExtensions.blur-my-shell
     solitaire-tui
+    rnote
 
     gparted
     onlyoffice-desktopeditors
+    distrobox
+    baobab
+
+    pkgs-unstable.opencode-desktop
+    pkgs-unstable.opencode
+    pkgs-unstable.t3code
+    pkgs-unstable.claude-code
+    pkgs-unstable.antigravity-acp
+    pkgs-unstable.mistral-vibe
 
     inputs.rose-pine-hyprcursor.packages.${pkgs.system}.default
   ];

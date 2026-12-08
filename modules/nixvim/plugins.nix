@@ -20,7 +20,7 @@
 
     treesitter = {
       enable = true;
-      folding = false;
+      folding.enable = false;
       settings = {
         highlight = {
           additional_vim_regex_highlighting = true;

@@ -1,8 +1,10 @@
-{...}: 
+{ ... }:
 
 {
   services.flatpak = {
     enable = true;
-    packages = [ ];
+    packages = [
+      "org.gnome.gitlab.wwarner.Solitaire"
+    ];
   };
 }

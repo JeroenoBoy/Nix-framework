@@ -37,6 +37,7 @@
       p7zip
       lazygit
       zoxide
+      keepassxc
 
       inputs.zen-browser.packages."${system}".beta
 
