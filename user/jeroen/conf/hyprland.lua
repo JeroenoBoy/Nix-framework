@@ -51,7 +51,7 @@ hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("laishell leader"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("laishell open windows"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("laishell open wallpaper"))
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("laishell open emoji"))
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("laishell lock"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("laishell open power"))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("sh ~/.sh/hyprreload.sh"))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
@@ -254,6 +254,10 @@ hl.config({
     dwindle = {
         preserve_split = true,
     },
+    scrolling = {
+        column_width = 0.5,
+        direction = "right"
+    },
     general = {
         allow_tearing = false,
         border_size = 2,
@@ -268,7 +272,7 @@ hl.config({
             up = 5,
             right = 5
         },
-        layout = "master",
+        layout = "scrolling",
         resize_on_border = true,
     },
     group = {
@@ -279,9 +283,11 @@ hl.config({
             },
             enabled = true,
             font_size = 12,
-            height = 14,
-            indicator_gap = -14,
+            height = 1,
+            text_offset=-8,
+            indicator_gap = 0,
             indicator_height = 16,
+            keep_upper_gap = false,
             rounding = 16,
         },
         col = {
@@ -314,7 +320,7 @@ hl.config({
 })
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("dbus-update-activation-environment --systemd DISPLAY HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE && systemctl --user start hyprpolkitagent.service")
+    hl.exec_cmd("dbus-update-activation-environment --systemd DISPLAY HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE")
     hl.exec_cmd("nm-applet & blueman-applet")
     hl.exec_cmd("swaync")
     hl.exec_cmd("keepassxc")

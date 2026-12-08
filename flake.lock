@@ -92,11 +92,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796736647,
-        "narHash": "sha256-Uk9WVXOfM7S3jhAQS5lwL5OJaqtpFWXxkQwnoQkfKbs=",
+        "lastModified": 1796746451,
+        "narHash": "sha256-a3Z9xmAWajQGbP4oFYSIXVZ6S9XEPbgu0LJ9jgoHsRE=",
         "owner": "JeroenoBoy",
         "repo": "laishell",
-        "rev": "a4e394d58d602395059f9e0c3cdd8f35e32b0e13",
+        "rev": "96a8729f4d6d49f7a24a698b43c053b6c780a60a",
         "type": "github"
       },
       "original": {
@@ -328,11 +328,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796702469,
-        "narHash": "sha256-5XVtyHKdi5x6iI9y3EofUB8Xehaen1ptBTUDZxH5kQo=",
+        "lastModified": 1796738409,
+        "narHash": "sha256-W2EdTtRl2lGcjJMpoeQt/pKBxAChXE6fsBy/qGQzibE=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "07fce4ada14b362d95807a6acaaadd70401e5335",
+        "rev": "e1811ea54ee4669df8333b48b3c5f147e981833c",
         "type": "github"
       },
       "original": {

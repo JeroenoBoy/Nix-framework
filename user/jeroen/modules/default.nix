@@ -4,7 +4,6 @@
   imports = [
     ./laishell.nix
     ./gtk.nix
-    ./hypridle.nix
     ./hyprlock.nix
     ./kitty.nix
     ./swaync.nix

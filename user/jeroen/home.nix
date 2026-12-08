@@ -42,9 +42,6 @@ in
     # EDITOR = "emacs";
   };
 
-  services.hyprpolkitagent.enable = true;
-  systemd.user.services.hyprpolkitagent.Unit.ConditionEnvironment = "HYPRLAND_INSTANCE_SIGNATURE";
-
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 }

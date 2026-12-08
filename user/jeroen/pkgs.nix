@@ -6,10 +6,10 @@
 }:
 {
   home.packages = with pkgs; [
+    grim # screenshot background for the laishell lockscreen
     mpvpaper
     hyprpaper # Switch between the 2
     font-manager
-    hypridle
     jq
     hyprshot
     playerctl
