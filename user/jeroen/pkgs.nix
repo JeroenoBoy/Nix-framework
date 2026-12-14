@@ -6,9 +6,9 @@
 }:
 {
   home.packages = with pkgs; [
-    grim # screenshot background for the laishell lockscreen
+    grim
     mpvpaper
-    hyprpaper # Switch between the 2
+    hyprpaper
     font-manager
     jq
     hyprshot
@@ -70,6 +70,7 @@
     onlyoffice-desktopeditors
     distrobox
     baobab
+    pywal16
 
     pkgs-unstable.opencode-desktop
     pkgs-unstable.opencode

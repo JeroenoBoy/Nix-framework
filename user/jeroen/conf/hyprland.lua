@@ -1,7 +1,7 @@
 
 local fileManager = "nautilus ~"
 local mainMod = "SUPER"
-local terminal = "kitty"
+local terminal = "kitty --hold fastfetch"
 
 hl.curve("myBezier", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
 hl.animation({
@@ -55,13 +55,14 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("laishell lock"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("laishell open power"))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("sh ~/.sh/hyprreload.sh"))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
-hl.bind(mainMod .. " + M", hl.dsp.exit())
+hl.bind(mainMod .. " + CTRL + SHIFT + M", hl.dsp.exit())
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + N", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
-hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
-hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m window"))
-hl.bind(mainMod .. " + SHIFT + print", hl.dsp.exec_cmd("hyprshot -m output"))
+hl.bind("PRINT", hl.dsp.exec_cmd("laishell screenshot region"), { dont_inhibit = true })
+hl.bind("CTRL + PRINT", hl.dsp.exec_cmd("laishell screenshot all"), { dont_inhibit = true })
+hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("laishell screenshot window"), { dont_inhibit = true })
+hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("laishell screenshot screen"), { dont_inhibit = true })
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
@@ -227,6 +228,13 @@ hl.window_rule({
     float = true
 })
 
+hl.window_rule({
+    match = {
+        title = ".*Little Zen",
+    },
+    float = true,
+    size = { "monitor_w * 0.8", "monitor_h * 0.8" }
+})
 
 hl.config({
     animations = {
@@ -272,7 +280,7 @@ hl.config({
             up = 5,
             right = 5
         },
-        layout = "scrolling",
+        layout = "master",
         resize_on_border = true,
     },
     group = {
